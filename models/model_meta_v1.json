@@ -1,0 +1,163 @@
+{
+  "model_version": "v1.0.0",
+  "algorithm": "RandomForest",
+  "metrics": {
+    "model_name": "RandomForest",
+    "precision": 0.9293,
+    "recall": 0.902,
+    "f1_score": 0.9154,
+    "roc_auc": 0.9443,
+    "confusion_matrix": [
+      [
+        91,
+        7
+      ],
+      [
+        10,
+        92
+      ]
+    ]
+  },
+  "feature_order": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "num_dots",
+    "num_hyphens",
+    "num_underscores",
+    "num_slashes",
+    "num_special_chars",
+    "num_digits",
+    "num_subdomains",
+    "has_ip",
+    "has_at_symbol",
+    "has_https",
+    "num_suspicious_words",
+    "has_shortening_service",
+    "has_www",
+    "has_double_slash_redirect"
+  ],
+  "feature_importances": {
+    "url_length": 0.1687,
+    "hostname_length": 0.0753,
+    "path_length": 0.048,
+    "num_dots": 0.0627,
+    "num_hyphens": 0.0382,
+    "num_underscores": 0.04,
+    "num_slashes": 0.0608,
+    "num_special_chars": 0.0472,
+    "num_digits": 0.0969,
+    "num_subdomains": 0.0925,
+    "has_ip": 0.0183,
+    "has_at_symbol": 0.0062,
+    "has_https": 0.076,
+    "num_suspicious_words": 0.1399,
+    "has_shortening_service": 0.0114,
+    "has_www": 0.0148,
+    "has_double_slash_redirect": 0.0032
+  },
+  "feature_metadata": {
+    "url_length": {
+      "name": "URL Length",
+      "type": "int",
+      "description": "Total character length of the URL string.",
+      "rationale": "Phishing URLs often use long, obfuscated paths to hide target destinations."
+    },
+    "hostname_length": {
+      "name": "Hostname Length",
+      "type": "int",
+      "description": "Character length of the hostname/domain portion.",
+      "rationale": "Excessively long domain names are frequently used in spoofed domain registration."
+    },
+    "path_length": {
+      "name": "Path Length",
+      "type": "int",
+      "description": "Character length of the URL path.",
+      "rationale": "Deep nested paths with random tokens are common in phishing payloads."
+    },
+    "num_dots": {
+      "name": "Dot Count",
+      "type": "int",
+      "description": "Total count of '.' characters in the URL.",
+      "rationale": "Multiple dots indicate multi-level subdomains or obfuscated domain structures."
+    },
+    "num_hyphens": {
+      "name": "Hyphen Count",
+      "type": "int",
+      "description": "Total count of '-' characters in the URL.",
+      "rationale": "Hyphens are widely used in typosquatting and fake brand domain names."
+    },
+    "num_underscores": {
+      "name": "Underscore Count",
+      "type": "int",
+      "description": "Total count of '_' characters in the URL.",
+      "rationale": "Underscores are frequently used in dynamic script parameters."
+    },
+    "num_slashes": {
+      "name": "Slash Count",
+      "type": "int",
+      "description": "Total count of '/' characters in the URL.",
+      "rationale": "High slash counts indicate deep path traversal structures."
+    },
+    "num_special_chars": {
+      "name": "Special Character Count",
+      "type": "int",
+      "description": "Count of special characters (?, =, &, %, ~, #, +, $) in the URL.",
+      "rationale": "Special characters are used to obscure destinations and pass complex query params."
+    },
+    "num_digits": {
+      "name": "Digit Count",
+      "type": "int",
+      "description": "Total count of numeric digits (0-9) in the URL.",
+      "rationale": "Random digit sequences are typical in generated phishing URLs."
+    },
+    "num_subdomains": {
+      "name": "Subdomain Count",
+      "type": "int",
+      "description": "Number of subdomain levels beyond the primary domain.",
+      "rationale": "Legitimate brands rarely use 3+ subdomains (e.g. paypal.security.login.com)."
+    },
+    "has_ip": {
+      "name": "IP Address Host",
+      "type": "binary",
+      "description": "Whether the hostname is a raw IP address (1) or domain name (0).",
+      "rationale": "Legitimate websites use domain names; raw IP hosts strongly indicate phishing."
+    },
+    "has_at_symbol": {
+      "name": "At Symbol Present",
+      "type": "binary",
+      "description": "Whether the URL contains an '@' character (1) or not (0).",
+      "rationale": "The '@' symbol causes browsers to ignore preceding credentials, a classic trick."
+    },
+    "has_https": {
+      "name": "HTTPS Protocol",
+      "type": "binary",
+      "description": "Whether the URL uses the secure HTTPS protocol (1) or HTTP (0).",
+      "rationale": "HTTP protocol indicates an unencrypted connection, leaning suspicious."
+    },
+    "num_suspicious_words": {
+      "name": "Suspicious Word Count",
+      "type": "int",
+      "description": "Count of high-risk security/banking terms found in the URL.",
+      "rationale": "Phishing URLs often include words like 'login', 'verify', 'update', or 'account'."
+    },
+    "has_shortening_service": {
+      "name": "URL Shortener Used",
+      "type": "binary",
+      "description": "Whether the URL uses a known shortening service like bit.ly (1) or not (0).",
+      "rationale": "Shortened links conceal the real target destination from the user."
+    },
+    "has_www": {
+      "name": "WWW Subdomain Present",
+      "type": "binary",
+      "description": "Whether the URL hostname starts with 'www.' (1) or not (0).",
+      "rationale": "Legitimate sites frequently use standard www prefixes."
+    },
+    "has_double_slash_redirect": {
+      "name": "Double Slash Redirect",
+      "type": "binary",
+      "description": "Whether '//' appears in the URL path or query (1) or not (0).",
+      "rationale": "Double slashes within path indicate URL redirection tricks."
+    }
+  }
+}
